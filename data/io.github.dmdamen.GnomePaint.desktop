@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Gnome Paint
+Comment=Edit pictures with layers, brushes and shapes
+Exec=gnome-paint
+Icon=io.github.dmdamen.GnomePaint
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Graphics;2DGraphics;RasterGraphics;
+MimeType=image/png;image/jpeg;image/bmp;image/tiff;image/gif;image/webp;
+Keywords=paint;draw;image;editor;picture;layers;
+StartupNotify=true
+DBusActivatable=false

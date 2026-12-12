@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- canvas -->
+  <rect x="14" y="20" width="100" height="84" rx="8" fill="#deddda"/>
+  <rect x="12" y="16" width="100" height="84" rx="8" fill="#ffffff" stroke="#c0bfbc" stroke-width="2"/>
+  <!-- paint strokes -->
+  <path d="M26 80 C40 50 56 88 72 58" fill="none" stroke="#3584e4" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="42" cy="38" r="10" fill="#f6d32d"/>
+  <rect x="64" y="70" width="30" height="18" rx="3" fill="#e01b24"/>
+  <!-- brush -->
+  <path d="M84 52 L110 18" stroke="#865e3c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M80 50 l8 6 l-6 12 q-10 4 -12 -4 z" fill="#2ec27e"/>
+  <rect x="84" y="44" width="10" height="7" rx="1.5" transform="rotate(37 89 47)" fill="#9a9996"/>
+</svg>

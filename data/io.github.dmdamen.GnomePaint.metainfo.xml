@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dmdamen.GnomePaint</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <name>Gnome Paint</name>
+  <summary>Edit pictures with layers, brushes and shapes</summary>
+  <description>
+    <p>
+      A simple, fast image editor in the style of Paint.NET, written in Rust
+      for GNOME.
+    </p>
+    <ul>
+      <li>Layers with visibility and opacity; add, duplicate, move, merge, flatten</li>
+      <li>Brush, pencil, eraser, line, rectangle, ellipse, paint bucket and colour picker</li>
+      <li>Rotate, flip, invert colours and black and white</li>
+      <li>Undo and redo for every step</li>
+      <li>Opens common picture formats, saves PNG</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/dmdamen/GnomePaint</url>
+  <launchable type="desktop-id">io.github.dmdamen.GnomePaint.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-12"/>
+  </releases>
+</component>
