@@ -11,6 +11,7 @@
 #   ./dev.sh mutants --diff     the same, for the lines changed since HEAD
 #   ./dev.sh check        test + mutants --diff (run before every commit)
 #   ./dev.sh run          start the app on this Wayland session
+#   ./dev.sh run-local    build in the container, run the app natively on this machine
 #   ./dev.sh cargo ...    any cargo command inside the container
 #   ./dev.sh shell        interactive shell in the container
 #   ./dev.sh install      build and install natively in ~/.local (touches the host)
@@ -106,6 +107,13 @@ case ${1:-} in
     ;;
   shell)
     in_container -it -- bash
+    ;;
+  run-local)
+    # Built in the container (Fedora 45 like this machine), run natively on the
+    # host: real GPU, session bus, keyring and your own settings and data.
+    shift
+    in_container -- cargo build --release -p gnome-paint
+    exec target/release/gnome-paint "$@"
     ;;
   run)
     # GTK draws in software here: the container has no driver for the
