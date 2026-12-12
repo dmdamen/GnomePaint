@@ -108,12 +108,15 @@ case ${1:-} in
     in_container -it -- bash
     ;;
   run)
+    # GTK draws in software here: the container has no driver for the
+    # host's GPU. A private session bus (it needs a machine id) keeps GLib quiet.
     home=$HOME/.cache/gnome-paint-dev/home
     mkdir -p "$home"
     in_container -it -v "$home":/home/dev -e HOME=/home/dev \
-      -v "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY":/tmp/xdg/"$WAYLAND_DISPLAY" \
-      -e XDG_RUNTIME_DIR=/tmp/xdg -e WAYLAND_DISPLAY="$WAYLAND_DISPLAY" -e GDK_BACKEND=wayland \
-      -e GSETTINGS_BACKEND=keyfile -- cargo run -p gnome-paint
+      -v "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY":/tmp/wayland-socket \
+      -e WAYLAND_DISPLAY=/tmp/wayland-socket -e GDK_BACKEND=wayland -e GSETTINGS_BACKEND=keyfile \
+      -v /etc/machine-id:/etc/machine-id:ro -e GSK_RENDERER=cairo \
+      -- bash -c 'export XDG_RUNTIME_DIR=$(mktemp -d); exec dbus-run-session -- cargo run -p gnome-paint'
     ;;
   install)
     # A native build: the container is Fedora 45 like this machine, so the
