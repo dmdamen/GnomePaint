@@ -150,6 +150,16 @@ fn opens_with_a_blank_picture() {
     assert_eq!(from_gdk(&w.primary.rgba()), Rgba::BLACK);
 }
 
+/// The application keeps only the GTK window; the actions must still work.
+fn window_works_without_a_handle() {
+    let gtk_window = window().window.clone();
+    WidgetExt::activate_action(&gtk_window, "win.layer-add", None).unwrap();
+    settle();
+    assert_eq!(gtk_window.title().unwrap(), "Untitled * – Gnome Paint");
+    gtk_window.destroy();
+    settle();
+}
+
 fn application_registers_shortcuts() {
     let app = gnome_paint::application::build();
     for (action, keys) in gnome_paint::application::SHORTCUTS {
@@ -582,6 +592,7 @@ fn main() {
     adw::init().expect("GTK needs a display (run through ./dev.sh)");
     let tests: &[(&str, fn())] = &[
         ("opens_with_a_blank_picture", opens_with_a_blank_picture),
+        ("window_works_without_a_handle", window_works_without_a_handle),
         ("application_registers_shortcuts", application_registers_shortcuts),
         ("brush_stroke_paints_and_marks_unsaved", brush_stroke_paints_and_marks_unsaved),
         ("right_button_paints_with_the_secondary_color", right_button_paints_with_the_secondary_color),

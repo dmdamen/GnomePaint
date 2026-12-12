@@ -218,6 +218,10 @@ impl PaintWindow {
             updating: Cell::new(false),
         }));
         this.connect();
+        // Handlers hold only weak references, so the GTK window owns the
+        // state until it is destroyed; callers may drop their handle.
+        let owner = RefCell::new(Some(this.clone()));
+        this.window.connect_destroy(move |_| drop(owner.take()));
         this.show_settings();
         this.refresh();
         this
