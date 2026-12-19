@@ -41,6 +41,7 @@ installed on the host.
 ./dev.sh check         # test + mutants --diff: run before every commit
 ./dev.sh run           # run the app on your desktop (throwaway home folder)
 ./dev.sh install       # build and install natively in ~/.local
+./dev.sh uninstall     # remove it from ~/.local again
 ```
 
 Work test-first: write the failing test, then the code.
